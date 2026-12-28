@@ -41,11 +41,13 @@ final readonly class OverriddenMethods
     }
 
     /**
-     * A class's own method replaces a trait's, which overrides it only where the trait's is abstract
+     * A class's own method replaces a trait's, which overrides it only where the trait's is abstract.
+     * A trait has the methods of the traits it uses, so theirs are found through it: looking in each
+     * of them too would find an abstract method that the class's trait has already implemented.
      */
     private static function isAbstractInATrait(ClassReflection $class, string $method): bool
     {
-        foreach ($class->getTraits(true) as $trait) {
+        foreach ($class->getTraits(false) as $trait) {
             $reflection = $trait->getNativeReflection();
 
             if ($reflection->hasMethod($method) && $reflection->getMethod($method)->isAbstract()) {

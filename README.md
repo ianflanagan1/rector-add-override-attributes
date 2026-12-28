@@ -34,10 +34,12 @@ These are the methods that PHPStan's `checkMissingOverrideMethodAttribute` repor
 
 - an interface declares, whether a class, an anonymous class, an enum or another interface has it, `__toString()` among them, since a class with one implements `Stringable`;
 - a parent class declares, unless it is private there;
-- a trait that the class uses declares `abstract`;
+- a trait that the class uses declares `abstract`, or takes from a trait of its own without implementing it;
 - is a constructor that an interface or an `abstract` constructor above it declares. Any other parent's constructor doesn't count, and PHP refuses the attribute there.
 
 The attribute goes after the method's others. It is written `#[\Override]`; Rector's `withImportNames()` or a formatter can import it.
+
+Where the class's trait implements a method that a trait it uses declares `abstract`, PHPStan 2.4.0 reports the class's method, but PHP refuses the attribute there, so this rule leaves it alone.
 
 It leaves alone a trait's own methods, since whether one overrides anything depends on the class that uses the trait.
 

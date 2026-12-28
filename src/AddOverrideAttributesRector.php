@@ -73,7 +73,7 @@ final class AddOverrideAttributesRector extends AbstractRector implements Docume
 
         $class = ScopeFetcher::fetch($node)->getClassReflection();
 
-        if ($class === null || ! OverriddenMethods::isOverriding($class, $node->name->toString())) {
+        if ($class === null || $class->isTrait() || ! OverriddenMethods::isOverriding($class, $node->name->toString())) {
             return null;
         }
 

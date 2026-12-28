@@ -2,7 +2,7 @@
 
 A Rector rule, published as a Composer package, that adds `#[\Override]` to every method that overrides or implements another and lacks it.
 
-It must change exactly the methods that PHPStan's `checkMissingOverrideMethodAttribute` reports: fewer, and a fixer leaves errors behind; more, and PHP refuses the code it writes. `OverriddenMethods` decides which those are, and `AddOverrideAttributesRector` only writes the attribute.
+It must change exactly the methods that PHPStan's `checkMissingOverrideMethodAttribute` reports: fewer, and a fixer leaves errors behind; more, and PHP refuses the code it writes. The one exception is a method that PHPStan reports by mistake, where PHP refuses the attribute: PHP's rule wins (README.md names the case). `OverriddenMethods` decides which those are, and `AddOverrideAttributesRector` only writes the attribute.
 
 ## Checks
 
